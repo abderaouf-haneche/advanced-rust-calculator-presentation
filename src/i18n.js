@@ -442,10 +442,14 @@ export function tHtml(key, lang = current) {
 }
 
 export function applyTranslations(root = document) {
-  root.querySelectorAll('[data-i18n], [data-i18n-html]').forEach((el) => {
+  const includingRoot = (selector) => [
+    ...(root.matches?.(selector) ? [root] : []),
+    ...root.querySelectorAll(selector),
+  ];
+  includingRoot('[data-i18n], [data-i18n-html]').forEach((el) => {
     el.innerHTML = tHtml(el.dataset.i18n || el.dataset.i18nHtml);
   });
-  root.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+  includingRoot('[data-i18n-attr]').forEach((el) => {
     el.dataset.i18nAttr.split(';').forEach((pair) => {
       const [attr, key] = pair.split(':').map((x) => x.trim());
       if (attr && key) el.setAttribute(attr, t(key));
