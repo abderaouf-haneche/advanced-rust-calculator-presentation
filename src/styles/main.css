@@ -396,7 +396,7 @@ bdi {
   .nav-links a:hover {
     background: var(--mark);
   }
-  .nav-links a[aria-current='true'] {
+  .nav-links li:not(.try-link) a[aria-current='true'] {
     background: none;
     border-bottom-color: var(--line);
   }
